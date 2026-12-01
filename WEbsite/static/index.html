@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {
+      // Ignore storage restrictions and fall back to system preference.
+    }
+  </script>
+  <title>AI Tutor | Study Material Chatbot</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <a href="#chat-input" class="skip-link visually-hidden">Skip to chat input</a>
+
+  <div class="app-shell">
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+    <aside id="library-drawer" class="sidebar" aria-label="Study materials library">
+      <div class="sidebar-header">
+        <div class="sidebar-title-group">
+          <svg class="brand-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path>
+          </svg>
+          <h2>Study Library</h2>
+        </div>
+        <button type="button" id="close-drawer-btn" class="icon-btn mobile-only" aria-label="Close study library">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <section class="sidebar-section" aria-labelledby="upload-heading">
+        <h3 id="upload-heading">Add Study Material</h3>
+        <form id="upload-form" class="upload-form">
+          <label id="dropzone" for="file-input" class="dropzone">
+            <svg class="dropzone-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" x2="12" y1="3" y2="15"></line>
+            </svg>
+            <span class="dropzone-title">Drop PDF or TXT files here</span>
+            <span class="dropzone-hint">or click to browse (max 25 MB each)</span>
+          </label>
+          <input id="file-input" class="visually-hidden" name="files" type="file" accept=".pdf,.txt" multiple>
+
+          <ul id="selected-files-list" class="selected-files" hidden aria-label="Files queued for upload"></ul>
+
+          <button type="submit" id="upload-submit" class="btn btn-primary" disabled>
+            Process Documents
+          </button>
+
+          <progress id="upload-progress" class="upload-progress" hidden aria-label="Processing uploaded documents"></progress>
+          <ul id="upload-feedback" class="feedback-list" aria-live="polite"></ul>
+        </form>
+      </section>
+
+      <section class="sidebar-section library-list-section" aria-labelledby="library-heading">
+        <div class="section-row">
+          <h3 id="library-heading">Indexed Documents</h3>
+          <span id="library-count" class="count-pill">0</span>
+        </div>
+        <p id="library-empty" class="muted-note">
+          No documents indexed yet. Upload PDF or TXT files to start chatting.
+        </p>
+        <ul id="document-list" class="document-list" hidden></ul>
+      </section>
+
+      <div class="sidebar-footer">
+        <button type="button" id="clear-chat-btn" class="btn btn-secondary">
+          Clear Chat
+        </button>
+      </div>
+    </aside>
+
+    <div id="workspace" class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebar-toggle" class="icon-btn mobile-only" aria-expanded="false" aria-controls="library-drawer" aria-label="Open study library">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" x2="21" y1="6" y2="6"></line>
+              <line x1="3" x2="21" y1="12" y2="12"></line>
+              <line x1="3" x2="21" y1="18" y2="18"></line>
+            </svg>
+          </button>
+          <div class="title-block">
+            <h1>AI Tutor</h1>
+            <p class="subtitle">Grounded answers from your study documents</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="status-badge" class="status-badge" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-text">Checking status…</span>
+          </div>
+          <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Toggle color theme">
+            <svg class="theme-icon icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="theme-icon icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="chat-stage">
+        <div id="api-warning-banner" class="warning-banner" role="alert" hidden>
+          <strong>Gemini API key missing:</strong> Set <code>GOOGLE_API_KEY</code> in your <code>.env</code> file and restart or refresh to index documents and ask questions.
+        </div>
+
+        <div id="chat-feed" class="chat-feed" tabindex="0" role="region" aria-label="Conversation history">
+          <section id="welcome-card" class="welcome-card" aria-labelledby="welcome-heading">
+            <h2 id="welcome-heading">Ask anything in your study material</h2>
+            <p>
+              Upload your PDFs or TXT notes in the Study Library, then ask questions here.
+              Every answer stays grounded in retrieved passages and lists its exact source and page number.
+            </p>
+            <div class="starter-prompts" role="group" aria-label="Suggested starter questions">
+              <button type="button" class="prompt-chip" data-prompt="Summarize the main concepts in my uploaded study material.">
+                Summarize the main concepts
+              </button>
+              <button type="button" class="prompt-chip" data-prompt="Explain the key definitions simply with examples from the notes.">
+                Explain key definitions simply
+              </button>
+              <button type="button" class="prompt-chip" data-prompt="Create three practice questions based on my uploaded material.">
+                Create 3 practice questions
+              </button>
+            </div>
+          </section>
+
+          <div id="messages-list" class="messages-list"></div>
+        </div>
+
+        <div class="composer-wrap">
+          <form id="chat-form" class="composer" novalidate>
+            <label for="chat-input" class="visually-hidden">Ask a question about your study material</label>
+            <textarea
+              id="chat-input"
+              name="question"
+              rows="1"
+              maxlength="4000"
+              required
+              placeholder="Ask a question about your study material…"
+              enterkeyhint="send"
+            ></textarea>
+            <button type="submit" id="send-btn" class="btn btn-primary send-btn">
+              <span>Send</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+            </button>
+          </form>
+          <p class="composer-hint">Press Enter to send, Shift+Enter for a new line.</p>
+        </div>
+
+        <div id="live-announcer" class="visually-hidden" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
