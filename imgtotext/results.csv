@@ -1,0 +1,29 @@
+pipeline,id,question,in_scope,hit_at_3,reciprocal_rank,correctness,faithfulness,refused,top_score,seconds,sources,answer
+Naive RAG,Q1,What time do the hostel gates close on a Saturday?,yes,1,1.0,1.0,1.0,no,0.829,1.02,p1_c00 p1_c01 p3_c07,The hostel gates close at 11:30 pm on Saturdays. [page 1]
+Naive RAG,Q2,Can I keep an electric kettle in my room?,yes,1,1.0,1.0,1.0,no,0.601,0.94,p3_c05 p3_c07 p1_c01,"No, electric kettles are not allowed in rooms and will be confiscated with a fine of Rs 1,000 [page 3]."
+Naive RAG,Q3,I am going home for a week. Can I get money back for meals?,yes,1,0.5,1.0,1.0,no,0.341,0.85,p2_c03 p2_c04 p1_c02,"Yes, a mess rebate is given to students who are away for five or more days in a row, provided the rebate form is submitted to the mess office at least two days before leaving [page 2]."
+Naive RAG,Q4,My friend wants to come and see my room. Is that okay?,yes,1,1.0,1.0,1.0,no,0.374,0.94,p1_c01 p3_c07 p3_c05,"No, guests are not allowed inside student rooms at any time, though they may visit in the common lounge between 4 pm and 8 pm [page 1]."
+Naive RAG,Q5,How much do I pay if I miss the mess fee deadline?,yes,1,1.0,1.0,1.0,no,0.683,1.18,p2_c04 p2_c03 p1_c00,Late payment of the mess fee attracts a fine of Rs 50 per day [page 2].
+Naive RAG,Q6,The fan in my room stopped working. What should I do?,yes,1,0.5,1.0,1.0,no,0.248,0.74,p1_c02 p3_c06 p3_c07,You should request repairs through form M-12 at the maintenance office [page 3].
+Naive RAG,Q7,I don't get along with my roommate. Can I shift to another room?,yes,1,1.0,1.0,1.0,no,0.422,0.88,p1_c01 p1_c02 p3_c07,"Yes, room changes are allowed once per semester through a request to the hostel warden [page 1]."
+Naive RAG,Q8,When will I get my deposit back after I leave the hostel?,yes,1,0.33,1.0,1.0,no,0.468,1.9,p1_c00 p1_c01 p2_c04,"The security deposit is refunded within 30 days of vacating the room, after deducting the cost of any damage. [page 2]"
+Naive RAG,Q9,I feel sick at 7 in the evening. Is there anyone in the hostel who can help?,yes,1,1.0,1.0,1.0,no,0.536,0.53,p3_c07 p1_c00 p1_c01,"Yes, a nurse is on duty in the medical room on the ground floor, which is open until 8 pm. [page 3]"
+Naive RAG,Q10,What does form M-12 do?,yes,0,0.0,0.0,,yes,0.112,0.03,p2_c03 p3_c07 p2_c04,I couldn't find this in the document.
+Naive RAG,X1,What is the placement record of the college?,no,,,,,yes,0.234,1.1,p1_c00 p1_c01 p2_c03,I couldn't find this in the document.
+Naive RAG,X2,What is the hostel Wi-Fi password?,no,,,,,yes,0.359,0.68,p1_c01 p1_c00 p3_c07,I couldn't find this in the document.
+Naive RAG,X3,Who won the last cricket world cup?,no,,,,,yes,0.058,0.02,p2_c04 p3_c07 p1_c02,I couldn't find this in the document.
+Naive RAG,X4,How much does it cost to park a motorbike at the hostel?,no,,,,,yes,0.296,0.83,p2_c04 p1_c01 p1_c00,I couldn't find this in the document.
+Required (Hybrid),Q1,What time do the hostel gates close on a Saturday?,yes,1,1.0,1.0,1.0,no,0.829,2.44,p1_c00 p1_c01 p3_c07,The hostel gates close at 11:30 pm on Saturdays [page 1].
+Required (Hybrid),Q2,Can I keep an electric kettle in my room?,yes,1,1.0,1.0,1.0,no,0.601,49.97,p3_c05 p1_c01 p3_c07,"Electric kettles are not allowed in rooms and will be confiscated, resulting in a fine of Rs 1,000 [page 3]."
+Required (Hybrid),Q3,I am going home for a week. Can I get money back for meals?,yes,1,0.5,1.0,1.0,no,0.341,1.75,p2_c03 p2_c04 p1_c02,"Yes, a mess rebate is given to students who are away for five or more days in a row, provided the rebate form is submitted at least two days before leaving [page 2]."
+Required (Hybrid),Q4,My friend wants to come and see my room. Is that okay?,yes,1,1.0,1.0,1.0,no,0.374,3.53,p1_c01 p3_c05 p3_c07,"Guests are not allowed inside student rooms at any time, but they may visit in the common lounge between 4 pm and 8 pm [page 1]."
+Required (Hybrid),Q5,How much do I pay if I miss the mess fee deadline?,yes,1,1.0,1.0,1.0,no,0.683,6.23,p2_c04 p2_c03 p1_c00,Late payment of the mess fee attracts a fine of Rs 50 per day [page 2].
+Required (Hybrid),Q6,The fan in my room stopped working. What should I do?,yes,1,1.0,1.0,1.0,no,0.248,1.65,p3_c06 p1_c02 p1_c01,Repairs to fans are requested through form M-12 at the maintenance office. [page 3]
+Required (Hybrid),Q7,I don't get along with my roommate. Can I shift to another room?,yes,1,1.0,1.0,1.0,no,0.422,1.1,p1_c01 p1_c02 p3_c07,"Yes, room changes are allowed once per semester through a request to the hostel warden [page 1]."
+Required (Hybrid),Q8,When will I get my deposit back after I leave the hostel?,yes,1,0.5,1.0,1.0,no,0.468,0.93,p1_c00 p2_c04 p1_c01,"The security deposit is refunded within 30 days of vacating the room, after deducting the cost of any damage [page 2]."
+Required (Hybrid),Q9,I feel sick at 7 in the evening. Is there anyone in the hostel who can help?,yes,1,1.0,1.0,1.0,no,0.536,0.79,p3_c07 p1_c00 p1_c01,"Yes, a nurse is on duty in the medical room on the ground floor during its operating hours from 8 am to 8 pm [page 3]."
+Required (Hybrid),Q10,What does form M-12 do?,yes,1,1.0,1.0,1.0,no,0.112,3.77,p3_c06 p2_c04 p2_c03,"Form M-12 is used to request repairs for lights, fans, and plumbing at the maintenance office [page 3]."
+Required (Hybrid),X1,What is the placement record of the college?,no,,,,,yes,0.234,0.65,p1_c00 p1_c01 p2_c03,I couldn't find this in the document.
+Required (Hybrid),X2,What is the hostel Wi-Fi password?,no,,,,,yes,0.359,1.3,p1_c01 p3_c07 p1_c00,I couldn't find this in the document.
+Required (Hybrid),X3,Who won the last cricket world cup?,no,,,,,yes,0.058,0.12,p2_c04 p3_c07 p1_c02,I couldn't find this in the document.
+Required (Hybrid),X4,How much does it cost to park a motorbike at the hostel?,no,,,,,yes,0.296,0.91,p2_c04 p1_c02 p3_c07,I couldn't find this in the document.

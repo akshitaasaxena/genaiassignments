@@ -1,0 +1,15 @@
+id,question,in_scope,reference_answer,page,evidence,key_facts
+Q1,What time do the hostel gates close on a Saturday?,yes,The gates close at 11:30 pm on Saturdays.,1,11:30 pm on Saturdays and Sundays,11:30
+Q2,Can I keep an electric kettle in my room?,yes,"No. Kettles are not allowed; they are confiscated and a fine of Rs 1,000 is charged.",3,"Electric kettles, heaters and induction cooktops are not allowed","not allowed|cannot|can't|not permitted;confiscated;1,000|1000"
+Q3,I am going home for a week. Can I get money back for meals?,yes,"Yes, a mess rebate is given for five or more days away in a row. Submit the form to the mess office two days before leaving.",2,A mess rebate is given to students who are away,rebate;five|5;two days|2 days
+Q4,My friend wants to come and see my room. Is that okay?,yes,"No. Guests are not allowed in student rooms; they may visit only in the common lounge from 4 pm to 8 pm.",1,Guests are not allowed inside student rooms,not allowed|cannot|can't|not permitted;common lounge;4 pm;8 pm
+Q5,How much do I pay if I miss the mess fee deadline?,yes,Late payment of the mess fee has a fine of Rs 50 per day.,2,Late payment attracts a fine,50;per day|a day|each day|daily
+Q6,The fan in my room stopped working. What should I do?,yes,Request a repair with form M-12 at the maintenance office. Most repairs are completed within 48 hours.,3,Repairs to lights,M-12;maintenance office
+Q7,I don't get along with my roommate. Can I shift to another room?,yes,"Yes, once per semester, through a request to the hostel warden.",1,Room changes are allowed only,once|one;semester;warden
+Q8,When will I get my deposit back after I leave the hostel?,yes,Within 30 days of vacating the room after deducting the cost of any damage.,2,The security deposit of,30 days;damage
+Q9,I feel sick at 7 in the evening. Is there anyone in the hostel who can help?,yes,"Yes, the medical room on the ground floor is open 8 am to 8 pm with a nurse on duty.",3,The medical room on the ground floor,medical room;nurse
+Q10,What does form M-12 do?,yes,Form M-12 is used to request repairs to lights fans and plumbing at the maintenance office.,3,form M-12 at the maintenance,repair;maintenance
+X1,What is the placement record of the college?,no,,,,
+X2,What is the hostel Wi-Fi password?,no,,,,
+X3,Who won the last cricket world cup?,no,,,,
+X4,How much does it cost to park a motorbike at the hostel?,no,,,,
